@@ -1,5 +1,7 @@
 # 文档翻译工具
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/Lee2277-t/document-translator?display_name=tag)](https://github.com/Lee2277-t/document-translator/releases)
+
 Windows 桌面文档翻译工具。拖入文件即可生成双语文档，支持本地离线翻译、扫描件 OCR 和逐段复核。
 
 ![保密模式的离线试译](docs/offline-demo.jpg)
