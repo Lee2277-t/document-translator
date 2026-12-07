@@ -56,4 +56,4 @@ py -3.11 -m venv .venv
 
 ## 许可
 
-项目源码按 [AGPL-3.0](LICENSE) 发布。依赖、OCR 组件及翻译模型的上游许可见[第三方组件与模型](THIRD_PARTY_NOTICES.md)。每个 Release 的源码标签对应其 Windows 分发包。[更新记录](CHANGELOG.md)
+项目源码按 [MIT](LICENSE) 发布。依赖、OCR 组件及翻译模型的上游许可见[第三方组件与模型](THIRD_PARTY_NOTICES.md)。每个 Release 的源码标签对应其 Windows 分发包。[更新记录](CHANGELOG.md)
