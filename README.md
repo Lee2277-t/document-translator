@@ -8,7 +8,7 @@ Windows 桌面文档翻译工具。拖入文件即可生成双语文档，支持
 
 ## 下载并开始
 
-1. 在 [GitHub Releases](../../releases) 下载最新的 Windows x64 ZIP，完整解压。
+1. 在 [GitHub Releases](https://github.com/Lee2277-t/document-translator/releases) 下载最新的 Windows x64 ZIP，完整解压。
 2. 双击 `打开-联网版.bat`（直接跑源码时对应 `启动翻译工具.bat`），拖入文件，点击「开始翻译」。可以先试试包内「样例」目录里的演示文件。
 3. 译文保存在原文件旁。部分格式可通过「译后编辑」逐段修改译文。
 
