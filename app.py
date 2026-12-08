@@ -84,7 +84,7 @@ OFFLINE = "--offline" in sys.argv[1:]
 common.CONFIDENTIAL = OFFLINE
 
 #: 版本号。散出去的免安装包没有更新通道，对方报问题时先问这个号。
-VERSION = "1.9.13"
+VERSION = "1.9.14"
 
 #: 文档格式（保版式翻译）、脚本格式（Galgame/字幕，逐行翻译 + 质量引擎）、
 #: 图片格式（OCR 识别后叠中文，对标拍照翻译）。三组后缀与文件对话框的分组、
@@ -4045,7 +4045,7 @@ def _selftest() -> int:
         "openpyxl",
         "wordninja",
         "tkinterdnd2",
-        "rapidocr_onnxruntime",
+        "rapidocr",
         "requests",
     ):
         try:

@@ -218,7 +218,7 @@ def pyinstaller_args() -> list[str]:
         "--collect-data", "pymupdf.layout",
         "--collect-submodules", "pymupdf.layout",
         "--hidden-import", "pymupdf.layout",
-        "--collect-data", "rapidocr_onnxruntime",
+        "--collect-data", "rapidocr",
         "--collect-all", "ctranslate2",
         "--collect-all", "sentencepiece",
         "--collect-all", "langdetect",
@@ -233,11 +233,34 @@ def pyinstaller_args() -> list[str]:
     # 保留随包依赖的上游许可证与版权归属。
     for package in (
         "ctranslate2", "sentencepiece", "langdetect", "python-docx",
-        "pymupdf", "rapidocr-onnxruntime", "pillow", "requests",
+        "pymupdf", "rapidocr", "pillow", "requests",
         "tkinterdnd2", "wordninja", "psutil", "pywin32", "python-pptx", "openpyxl",
     ):
         args += ["--recursive-copy-metadata", package]
     return args
+
+
+#: PATH 里可能混进旧版 MSVC 运行时：本机 `C:\Windows\System32\HWAudioDriver`
+# 就带了一份 14.26，且排在 System32 前面；PyInstaller 按 PATH 解析二进制依赖时
+# 会把这份旧的 `msvcp140.dll` 打进包，冻结后的 exe 启动即 0xC0000005
+# （Application Error 里 Faulting module = MSVCP140.dll）。构建完成后统一用
+# System32 里的正版运行时覆盖，避免构建机的 PATH 决定交付包能不能跑。
+MSVC_RUNTIME_DLLS = (
+    "msvcp140.dll", "MSVCP140_1.dll", "vcruntime140.dll",
+    "vcruntime140_1.dll", "concrt140.dll",
+)
+
+
+def _fix_msvc_runtime(built: Path) -> None:
+    if sys.platform != "win32":
+        return
+    system32 = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32"
+    for name in MSVC_RUNTIME_DLLS:
+        source = system32 / name
+        if not source.is_file():
+            continue
+        for target in built.rglob(name):
+            shutil.copy2(source, target)
 
 
 def build() -> Path:
@@ -247,6 +270,7 @@ def build() -> Path:
     built = DIST / f"dist-v{_app_version()}" / APP_NAME
     if not built.is_dir():
         raise SystemExit("PyInstaller 没有产出目录")
+    _fix_msvc_runtime(built)
     return built
 
 

@@ -5,7 +5,7 @@
 | 组件 | 许可与来源 |
 | --- | --- |
 | PyMuPDF 2.0（含 Layout）和 MuPDF | AGPL-3.0 或商业授权。本项目使用 AGPL 方式分发。对应源码可从 [PyMuPDF 2.0 的 PyPI 源码包](https://pypi.org/project/PyMuPDF/2.0/#files) 和 [PyMuPDF 构建说明](https://pymupdf.readthedocs.io/en/latest/installation.html) 获取。其构建脚本使用对应版本的 [MuPDF 源码](https://github.com/ArtifexSoftware/mupdf)。 |
-| [RapidOCR](https://github.com/RapidAI/RapidOCR) | Apache-2.0。用于本机图像识别，包含其发布的 OCR 模型。 |
+| [RapidOCR](https://github.com/RapidAI/RapidOCR) | Apache-2.0。用于本机图像识别（3.x，默认 PP-OCRv6 small 模型）；OCR 模型随包分发，模型权重的上游版权归 Baidu / PaddleOCR。 |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | MIT。 |
 | [CTranslate2](https://github.com/OpenNMT/CTranslate2) 与 [SentencePiece](https://github.com/google/sentencepiece) | Apache-2.0。 |
 | [PyInstaller](https://github.com/pyinstaller/pyinstaller) | GPL-2.0-or-later，附带分发例外。 |

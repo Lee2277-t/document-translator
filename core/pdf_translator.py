@@ -521,13 +521,55 @@ def _extract_text_groups(page: pymupdf.Page) -> list[TextGroup]:
     return groups
 
 
+class _RapidOcrCompat:
+    """把 RapidOCR 3.x 的输出适配成 1.x 的 ``(rows, elapsed)`` 调用约定。
+
+    下游按旧版结构消费：``rows = [[四点 box, text, score], ...]``，box 是普通点
+    列表。3.x 返回 ``RapidOCROutput``（boxes/txts/scores 三个平行序列），这里只做
+    结构转换；空文本与低分仍由调用方按原有阈值处理，不在这里另设门槛。
+    """
+
+    def __init__(self, engine) -> None:
+        self._engine = engine
+
+    def __call__(self, image):
+        import time
+
+        started = time.perf_counter()
+        output = self._engine(image)
+        elapsed = time.perf_counter() - started
+
+        boxes = getattr(output, "boxes", None)
+        texts = getattr(output, "txts", None)
+        scores = getattr(output, "scores", None)
+        if boxes is None or texts is None or scores is None:
+            return [], elapsed
+
+        rows = []
+        for box, text, score in zip(boxes, texts, scores):
+            text = str(text or "").strip()
+            if not text:
+                continue
+            try:
+                points = [[float(point[0]), float(point[1])] for point in box]
+            except (TypeError, IndexError, ValueError):
+                continue
+            rows.append([points, text, float(score)])
+        return rows, elapsed
+
+
 def _get_ocr_engine():
     global _OCR_ENGINE
     with _OCR_LOCK:
         if _OCR_ENGINE is None:
-            from rapidocr_onnxruntime import RapidOCR
+            from rapidocr import RapidOCR
 
-            _OCR_ENGINE = RapidOCR()
+            # 3.x 默认 ONNX Runtime + PP-OCRv6 small；模型在第一次识别时才加载。
+            # 旧版 print_verbose=false 不往 stderr 打模型加载 INFO，这里压到 warning
+            # 保持 CLI 输出干净。
+            _OCR_ENGINE = _RapidOcrCompat(
+                RapidOCR(params={"Global.log_level": "warning"})
+            )
     return _OCR_ENGINE
 
 

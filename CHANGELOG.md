@@ -1,5 +1,11 @@
 # 更新记录
 
+## v1.9.14
+
+- OCR 引擎升级到 RapidOCR 3.x（PP-OCRv6 small，ONNX Runtime CPU）：中文和数字识别更准，同一页热态耗时约为旧版一半。旧调用约定由 `core/pdf_translator.py` 的 `_RapidOcrCompat` 适配，扫描件 OCR、图片翻译（擦除+回填）与术语命中逻辑不变。
+- 依赖：`rapidocr==3.10.0` + `onnxruntime==1.32.0` + 同版本 `opencv-python-headless`；PyInstaller 收集包名同步为 `rapidocr`。
+- 注意：新模型的空格/标点与置信度分布有变化，已建译文的翻译记忆命中与标题术语表建议用真实扫描件回归一遍。
+
 ## v1.9.13
 
 - 本地大模型不可用时仅回退到本机离线小模型。本机及内网端点的文档请求绕过系统代理，翻译服务的重定向请求会报错。

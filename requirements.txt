@@ -9,8 +9,14 @@ sentencepiece==0.2.2
 langdetect==1.0.9
 python-docx==1.2.0
 pymupdf==2.0
-rapidocr-onnxruntime==1.4.4
+# RapidOCR 3.x：默认 ONNX Runtime + PP-OCRv6 small。旧调用约定由
+# core/pdf_translator.py 的 _RapidOcrCompat 适配，下游无需改。
+rapidocr==3.10.0
+# rapidocr 3.x 不声明推理后端，显式钉住 ONNX Runtime（旧 rapidocr-onnxruntime 是自带依赖的）。
+onnxruntime==1.32.0
 opencv-python==5.0.0.93
+# rapidocr 3.x 依赖 opencv-python-headless；锁成同一版本，避免 pip 把 cv2 升到 5.1。
+opencv-python-headless==5.0.0.93
 pillow==13.0.0
 requests==2.34.2
 tkinterdnd2==0.6.4
