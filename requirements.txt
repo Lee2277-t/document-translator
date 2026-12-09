@@ -16,7 +16,7 @@ rapidocr==3.10.0
 onnxruntime==1.32.0
 opencv-python==5.0.0.93
 # rapidocr 3.x 依赖 opencv-python-headless；锁成同一版本，避免 pip 把 cv2 升到 5.1。
-opencv-python-headless==5.0.0.93
+opencv-python-headless==5.1.0.95
 pillow==13.0.0
 requests==2.34.2
 tkinterdnd2==0.6.4
