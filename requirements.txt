@@ -31,4 +31,4 @@ python-pptx==1.0.2
 openpyxl==3.1.5
 
 # 仅开发/测试需要，免安装包不需要
-pytest==8.3.4
+pytest==9.2.0
