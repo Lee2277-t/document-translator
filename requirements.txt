@@ -4,7 +4,7 @@
 #
 # 升级依赖后，请回归中文路径下的离线模型加载和在线通道。
 
-ctranslate2==4.8.3
+ctranslate2==4.9.2
 sentencepiece==0.2.2
 langdetect==1.0.9
 python-docx==1.2.0
